@@ -12,6 +12,13 @@ import { Preloader } from "@/components/ui/effects/preloader";
 
 import { auth0 } from "@/lib/auth0";
 
+import ArchitectureSection from "@/components/landing/ArchitectureSection";
+import FeaturesSection from "@/components/landing/FeaturesSection";
+import TechStackSection from "@/components/landing/TechStackSection";
+import MetricsSection from "@/components/landing/MetricsSection";
+import ComplianceSection from "@/components/landing/ComplianceSection";
+import RoadmapSection from "@/components/landing/RoadmapSection";
+
 export default async function Home() {
   let session = null;
   try {
@@ -28,12 +35,19 @@ export default async function Home() {
       <Navbar />
       <Hero />
 
+      {/* INTELLI-CREDIT Project Sections */}
       <div className="relative z-10 bg-background">
+        {/* --- Intelli-Credit Sections Start --- */}
+        <ArchitectureSection />
+        <FeaturesSection />
+        <TechStackSection />
+        <MetricsSection />
+        <ComplianceSection />
+        <RoadmapSection />
+        {/* --- Intelli-Credit Sections End --- */}
+
+        {/* Existing site content below (About, other projects, contact, etc.) */}
         <CodePreview />
-
-        {/* Auth0 quickstart demo: show login/logout links and user info (server-side) */}
-
-
         <CoreCapabilities />
         {/* <WhyMaf /> */}
         <Security />
